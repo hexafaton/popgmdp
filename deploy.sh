@@ -33,7 +33,10 @@ SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DOMAIN=""
 APP_PORT="80"
 ENABLE_SSL="n"
+SSL_MODE="none"
 SSL_EMAIL=""
+CF_CERT="/etc/ssl/cloudflare/origin.pem"
+CF_KEY="/etc/ssl/cloudflare/origin.key"
 DB_NAME="tagihan_internet"
 DB_USER="tagihan_user"
 DB_PASS=""
@@ -44,7 +47,10 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --domain)          APP_DOMAIN="${2:-}"; shift 2 ;;
     --port)            APP_PORT="${2:-80}"; shift 2 ;;
-    --ssl-email)       SSL_EMAIL="${2:-}"; ENABLE_SSL="y"; shift 2 ;;
+    --ssl-email)       SSL_EMAIL="${2:-}"; ENABLE_SSL="y"; SSL_MODE="letsencrypt"; shift 2 ;;
+    --cloudflare-ssl)  ENABLE_SSL="y"; SSL_MODE="cloudflare"; shift ;;
+    --cf-cert)         CF_CERT="${2:-/etc/ssl/cloudflare/origin.pem}"; shift 2 ;;
+    --cf-key)          CF_KEY="${2:-/etc/ssl/cloudflare/origin.key}"; shift 2 ;;
     --db-name)         DB_NAME="${2:-tagihan_internet}"; shift 2 ;;
     --db-user)         DB_USER="${2:-tagihan_user}"; shift 2 ;;
     --db-pass)         DB_PASS="${2:-}"; shift 2 ;;
@@ -53,7 +59,10 @@ while [[ $# -gt 0 ]]; do
       echo "Penggunaan: sudo bash deploy.sh [opsi]"
       echo "  --domain DOMAIN        Domain aplikasi (opsional, kosong = akses via IP)"
       echo "  --port PORT            Port web Nginx (default: 80)"
-      echo "  --ssl-email EMAIL      Email untuk SSL Let's Encrypt (otomatis aktifkan SSL jika domain diisi)"
+      echo "  --ssl-email EMAIL      SSL Let's Encrypt (otomatis jika domain diisi)"
+      echo "  --cloudflare-ssl       Gunakan Cloudflare Origin Cert (/etc/ssl/cloudflare/origin.pem & origin.key)"
+      echo "  --cf-cert PATH         Path sertifikat Cloudflare Origin (default: /etc/ssl/cloudflare/origin.pem)"
+      echo "  --cf-key PATH          Path private key Cloudflare Origin (default: /etc/ssl/cloudflare/origin.key)"
       echo "  --db-name NAME         Nama database (default: tagihan_internet)"
       echo "  --db-user USER         Username database (default: tagihan_user)"
       echo "  --db-pass PASS         Password database (kosong = generate acak)"
@@ -79,12 +88,27 @@ if [[ "${NON_INTERACTIVE}" != "true" ]]; then
   [[ -n "${INPUT_PORT}" ]] && APP_PORT="${INPUT_PORT}"
 
   if [[ -n "${APP_DOMAIN}" && "${APP_PORT}" == "80" ]]; then
-    read -r -p "Aktifkan HTTPS SSL gratis (Let's Encrypt)? [Y/n]: " INPUT_SSL || true
-    if [[ -z "${INPUT_SSL}" || "${INPUT_SSL}" =~ ^[Yy]$ ]]; then
-      ENABLE_SSL="y"
-      read -r -p "Email untuk sertifikat SSL (opsional, Enter untuk lewati): " INPUT_EMAIL || true
-      SSL_EMAIL="${INPUT_EMAIL}"
-    fi
+    echo "Pilih mode SSL untuk ${APP_DOMAIN}:"
+    echo "  1) Cloudflare Origin SSL (Full Strict) -> butuh /etc/ssl/cloudflare/origin.pem & origin.key"
+    echo "  2) Let's Encrypt (Certbot)"
+    echo "  3) HTTP saja (pakai Cloudflare Flexible SSL atau tanpa SSL)"
+    read -r -p "Pilihan [1/2/3, default 3]: " INPUT_SSL_CHOICE || true
+    case "${INPUT_SSL_CHOICE}" in
+      1)
+        ENABLE_SSL="y"
+        SSL_MODE="cloudflare"
+        ;;
+      2)
+        ENABLE_SSL="y"
+        SSL_MODE="letsencrypt"
+        read -r -p "Email untuk sertifikat SSL (opsional, Enter untuk lewati): " INPUT_EMAIL || true
+        SSL_EMAIL="${INPUT_EMAIL}"
+        ;;
+      *)
+        ENABLE_SSL="n"
+        SSL_MODE="none"
+        ;;
+    esac
   fi
 
   read -r -p "Nama Database [default: ${DB_NAME}]: " INPUT_DB_NAME || true
@@ -285,15 +309,33 @@ log_ok "Konfigurasi koneksi DB ditulis ke ${APP_DIR}/include/config.local.php."
 # ------------------------------------------------------------------------------
 log_info "Mengkonfigurasi Nginx pada port ${APP_PORT}..."
 
-SERVER_NAME="${APP_DOMAIN:-_}"
+if [[ -n "${APP_DOMAIN}" ]]; then
+  if [[ "${APP_DOMAIN}" == www.* ]]; then
+    SERVER_NAME="${APP_DOMAIN}"
+  else
+    SERVER_NAME="${APP_DOMAIN} www.${APP_DOMAIN}"
+  fi
+else
+  SERVER_NAME="_"
+fi
+
 NGINX_CONF="/etc/nginx/sites-available/tagihan_internet"
+SSL_STATUS="Tidak aktif (HTTP)"
 
-cat > "${NGINX_CONF}" <<EOF
-server {
-    listen ${APP_PORT};
-    listen [::]:${APP_PORT};
-    server_name ${SERVER_NAME};
+if [[ "${SSL_MODE}" == "cloudflare" ]]; then
+  if [[ ! -f "${CF_CERT}" || ! -f "${CF_KEY}" ]]; then
+    log_err "File Cloudflare Origin Certificate tidak ditemukan:"
+    echo "  Cert : ${CF_CERT}"
+    echo "  Key  : ${CF_KEY}"
+    echo "Buat sertifikat di Cloudflare (SSL/TLS -> Origin Server -> Create Certificate), lalu simpan ke dua path di atas."
+    exit 1
+  fi
+  chmod 600 "${CF_KEY}"
+  chmod 644 "${CF_CERT}"
+fi
 
+# Blok lokasi bersama untuk aplikasi
+APP_LOCATIONS=$(cat <<LOC
     root ${APP_DIR};
     index index.php index.html;
 
@@ -303,6 +345,24 @@ server {
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Restore IP asli pengunjung di balik proxy Cloudflare
+    set_real_ip_from 173.245.48.0/20;
+    set_real_ip_from 103.21.244.0/22;
+    set_real_ip_from 103.22.200.0/22;
+    set_real_ip_from 103.31.4.0/22;
+    set_real_ip_from 141.101.64.0/18;
+    set_real_ip_from 108.162.192.0/18;
+    set_real_ip_from 190.93.240.0/20;
+    set_real_ip_from 188.114.96.0/20;
+    set_real_ip_from 197.234.240.0/22;
+    set_real_ip_from 198.41.128.0/17;
+    set_real_ip_from 162.158.0.0/15;
+    set_real_ip_from 104.16.0.0/13;
+    set_real_ip_from 104.24.0.0/14;
+    set_real_ip_from 172.64.0.0/13;
+    set_real_ip_from 131.0.72.0/22;
+    real_ip_header CF-Connecting-IP;
 
     # Blokir akses langsung ke folder/file sensitif
     location ~* ^/(database|include)/ {
@@ -335,13 +395,48 @@ server {
         expires 7d;
         access_log off;
     }
+LOC
+)
+
+if [[ "${SSL_MODE}" == "cloudflare" ]]; then
+  cat > "${NGINX_CONF}" <<EOF
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${SERVER_NAME};
+    return 301 https://\$host\$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name ${SERVER_NAME};
+
+    ssl_certificate ${CF_CERT};
+    ssl_certificate_key ${CF_KEY};
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+
+${APP_LOCATIONS}
 }
 EOF
+  SSL_STATUS="Aktif (Cloudflare Origin SSL - Full Strict)"
+else
+  cat > "${NGINX_CONF}" <<EOF
+server {
+    listen ${APP_PORT};
+    listen [::]:${APP_PORT};
+    server_name ${SERVER_NAME};
+
+${APP_LOCATIONS}
+}
+EOF
+fi
 
 ln -sf "${NGINX_CONF}" /etc/nginx/sites-enabled/tagihan_internet
 
-# Hapus site default Nginx jika memakai port 80 agar tidak bentrok
-if [[ "${APP_PORT}" == "80" && -e /etc/nginx/sites-enabled/default ]]; then
+# Hapus site default Nginx jika memakai port 80 atau Cloudflare SSL agar tidak bentrok
+if [[ ( "${APP_PORT}" == "80" || "${SSL_MODE}" == "cloudflare" ) && -e /etc/nginx/sites-enabled/default ]]; then
   rm -f /etc/nginx/sites-enabled/default
 fi
 
@@ -372,10 +467,9 @@ systemctl enable --now fail2ban
 log_ok "UFW aktif (SSH:${SSH_PORT}, Web:${APP_PORT}) & Fail2Ban aktif."
 
 # ------------------------------------------------------------------------------
-# 7. Setup SSL Let's Encrypt (Opsional)
+# 7. Setup SSL Let's Encrypt (jika mode letsencrypt)
 # ------------------------------------------------------------------------------
-SSL_STATUS="Tidak aktif (HTTP)"
-if [[ "${ENABLE_SSL}" == "y" && -n "${APP_DOMAIN}" && "${APP_PORT}" == "80" ]]; then
+if [[ "${SSL_MODE}" == "letsencrypt" && -n "${APP_DOMAIN}" && "${APP_PORT}" == "80" ]]; then
   log_info "Meminta sertifikat SSL Let's Encrypt untuk ${APP_DOMAIN}..."
   CERTBOT_ARGS=(--nginx -d "${APP_DOMAIN}" --non-interactive --agree-tos --redirect)
   if [[ -n "${SSL_EMAIL}" ]]; then
