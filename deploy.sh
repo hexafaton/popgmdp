@@ -151,6 +151,7 @@ fi
 # 2. Install Paket Server (Nginx, MariaDB, PHP-FPM, Firewall, Fail2Ban, Certbot)
 # ------------------------------------------------------------------------------
 export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_MODE=a
 log_info "Memperbarui repositori dan menginstall Nginx, MariaDB, PHP-FPM, UFW, Fail2Ban..."
 apt-get update -qq
 apt-get install -y -qq \
@@ -174,23 +175,41 @@ apt-get install -y -qq \
 # Set timezone OS ke Asia/Jakarta
 timedatectl set-timezone Asia/Jakarta 2>/dev/null || true
 
-# Deteksi versi & socket PHP-FPM yang terpasang
-PHP_FPM_SOCK=$(find /run/php /var/run/php -maxdepth 1 -name "php*-fpm.sock" 2>/dev/null | sort -V | tail -n 1 || true)
-if [[ -z "${PHP_FPM_SOCK}" ]]; then
-  PHP_SERVICE=$(systemctl list-unit-files | awk '/php.*fpm\.service/{print $1}' | sort -V | tail -n 1)
-  systemctl enable --now "${PHP_SERVICE}"
-  sleep 1
-  PHP_FPM_SOCK=$(find /run/php /var/run/php -maxdepth 1 -name "php*-fpm.sock" 2>/dev/null | sort -V | tail -n 1 || true)
+# Deteksi versi PHP & service PHP-FPM secara akurat (hindari symlink php-fpm.sock)
+PHP_VER=""
+if command -v php >/dev/null 2>&1; then
+  PHP_VER=$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)
 fi
 
-if [[ -z "${PHP_FPM_SOCK}" ]]; then
-  log_err "Socket PHP-FPM tidak ditemukan."
+PHP_SERVICE=""
+if [[ -n "${PHP_VER}" ]] && systemctl list-unit-files | grep -q "^php${PHP_VER}-fpm\.service"; then
+  PHP_SERVICE="php${PHP_VER}-fpm"
+else
+  PHP_SERVICE=$(systemctl list-unit-files | awk '/^php[0-9.]*-fpm\.service/{print $1}' | sort -V | tail -n 1 | sed 's/\.service$//')
+  PHP_VER=$(echo "${PHP_SERVICE}" | sed -E 's/^php([0-9]+\.[0-9]+)-fpm$/\1/')
+fi
+
+if [[ -z "${PHP_SERVICE}" ]]; then
+  log_err "Service PHP-FPM tidak ditemukan."
   exit 1
 fi
 
-PHP_VER=$(basename "${PHP_FPM_SOCK}" | sed -E 's/php([0-9]+\.[0-9]+)-fpm\.sock/\1/')
-PHP_SERVICE="php${PHP_VER}-fpm"
-log_ok "PHP-FPM terdeteksi: PHP ${PHP_VER} (${PHP_FPM_SOCK})"
+systemctl enable --now "${PHP_SERVICE}"
+
+PHP_FPM_SOCK="/run/php/php${PHP_VER}-fpm.sock"
+if [[ ! -S "${PHP_FPM_SOCK}" ]]; then
+  PHP_FPM_SOCK=$(find /run/php -maxdepth 1 -type s -name "php[0-9]*-fpm.sock" 2>/dev/null | sort -V | tail -n 1 || true)
+fi
+if [[ -z "${PHP_FPM_SOCK}" && -S "/run/php/php-fpm.sock" ]]; then
+  PHP_FPM_SOCK="/run/php/php-fpm.sock"
+fi
+
+if [[ ! -S "${PHP_FPM_SOCK}" ]]; then
+  log_err "Socket PHP-FPM tidak ditemukan di /run/php."
+  exit 1
+fi
+
+log_ok "PHP-FPM terdeteksi: PHP ${PHP_VER} (${PHP_SERVICE} -> ${PHP_FPM_SOCK})"
 
 # Optimasi konfigurasi PHP-FPM
 PHP_INI="/etc/php/${PHP_VER}/fpm/php.ini"
