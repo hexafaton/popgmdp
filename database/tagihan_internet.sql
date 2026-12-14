@@ -110,7 +110,7 @@ CREATE TABLE `tb_profile` (
 --
 
 INSERT INTO `tb_profile` (`id_profile`, `nama_sekolah`, `alamat`, `telpon`, `website`, `kota`, `bendahara`, `nip`, `foto`, `ktu`, `nip_ktu`) VALUES
-(1, 'RT RW NET', 'Dukuh Jogo Rt/Rw 002/002 Desa. Gembyungan Kec. Randublatung Kab. Blora - Jawa Tengah\r\nTelp. 085781480396', '021.090939', 'www.sekolah.com', 'Jakarta', 'Bejo Santoso', '1968890993933434', 'Logo GMDP Teknologi Transparan.png', 'ABDUL MUIS', '343434343434');
+(1, 'POP GMDP BOJONEGORO', 'Dukuh Jogo Rt/Rw 002/002 Desa. Gembyungan Kec. Randublatung Kab. Blora - Jawa Tengah\r\nTelp. 085781480396', '021.090939', 'www.sekolah.com', 'Jakarta', 'Bejo Santoso', '1968890993933434', 'Logo GMDP Teknologi Transparan.png', 'ABDUL MUIS', '343434343434');
 
 -- --------------------------------------------------------
 

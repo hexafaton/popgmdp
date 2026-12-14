@@ -15,10 +15,43 @@ img {
 /* Header & Navbar */
 .main-header .logo .logo-lg {
   display: block;
+  font-size: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 0 8px;
+}
+
+.main-header .logo .logo-lg .logo-sub {
+  display: inline;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .main-header .logo .logo-lg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    line-height: 1.15;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    white-space: normal;
+    padding: 2px 8px;
+  }
+
+  .main-header .logo .logo-lg .logo-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.95;
+  }
+
+  .sidebar-collapse .main-header .logo > .logo-lg {
+    display: none;
+  }
 }
 
 /* Sidebar Brand Logo */

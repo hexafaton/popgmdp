@@ -6,7 +6,8 @@ init_session();
 require_login('login.php');
 
 $sqlProfile = $koneksi->query('SELECT nama_sekolah, foto FROM tb_profile LIMIT 1');
-$data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' => 'admin.png'];
+$data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'POP GMDP BOJONEGORO', 'foto' => 'Logo GMDP Teknologi Transparan.png'];
+$appBrandTitle = ($data1['nama_sekolah'] === '' || $data1['nama_sekolah'] === 'RT RW NET') ? 'POP GMDP BOJONEGORO' : $data1['nama_sekolah'];
 
 $userId = current_user_id();
 $stmtUser = $koneksi->prepare('SELECT id, nama_user, level, foto, id_pelanggan FROM tb_user WHERE id = ? LIMIT 1');
@@ -30,7 +31,7 @@ $id_pelanggan = (int)$data_user['id_pelanggan'];
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title><?php echo e($data1['nama_sekolah']); ?></title>
+  <title><?php echo e($appBrandTitle); ?></title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
@@ -48,8 +49,14 @@ $id_pelanggan = (int)$data_user['id_pelanggan'];
 
   <header class="main-header">
     <a href="index.php" class="logo">
-      <span class="logo-mini"><b>NET</b></span>
-      <span class="logo-lg"><b><?php echo e($data1['nama_sekolah']); ?></b></span>
+      <span class="logo-mini"><b>GMDP</b></span>
+      <span class="logo-lg">
+        <?php if ($appBrandTitle === 'POP GMDP BOJONEGORO'): ?>
+          <b>POP GMDP</b> <span class="logo-sub">BOJONEGORO</span>
+        <?php else: ?>
+          <b><?php echo e($appBrandTitle); ?></b>
+        <?php endif; ?>
+      </span>
     </a>
     <nav class="navbar navbar-static-top">
       <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">

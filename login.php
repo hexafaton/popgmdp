@@ -71,14 +71,15 @@ if (isset($_POST['login'])) {
 }
 
 $sqlProfile = $koneksi->query('SELECT nama_sekolah, foto FROM tb_profile LIMIT 1');
-$data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' => 'admin.png'];
+$data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'POP BOJONEGORO', 'foto' => 'Logo GMDP Teknologi Transparan.png'];
+$loginTitle = ($data1['nama_sekolah'] === '' || $data1['nama_sekolah'] === 'RT RW NET') ? 'POP BOJONEGORO' : $data1['nama_sekolah'];
 ?>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Halaman Login</title>
+  <title>Login - <?php echo e($loginTitle); ?></title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
@@ -107,7 +108,7 @@ $data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' =>
     </div>
 
     <h3 style="color: black; font-size: 17px; text-align: center; margin-top: 6px;">
-      <b><?php echo e($data1['nama_sekolah']); ?></b>
+      <b><?php echo e($loginTitle); ?></b>
     </h3>
     <p style="color: black; font-size: 16px;" class="login-box-msg">Halaman Login</p>
 
