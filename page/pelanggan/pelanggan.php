@@ -103,8 +103,7 @@ while ($rowP = $resPaket->fetch_assoc()) {
           <i class="fa fa-plus"></i> Tambah
         </button>
 
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered table-hover" id="example1">
+        <table class="table table-striped table-bordered table-hover" id="example1">
             <thead>
               <tr>
                 <th>No</th>
@@ -134,7 +133,7 @@ while ($rowP = $resPaket->fetch_assoc()) {
                 <td><?php echo e($data['no_telp']); ?></td>
                 <td><?php echo e($data['nama_paket'] ?? '-'); ?></td>
                 <td><?php echo formatRupiah($data['harga'] ?? 0); ?></td>
-                <td>
+                <td class="col-aksi">
                   <button
                     type="button"
                     class="btn btn-info btn-sm btn-ubah-pelanggan"
@@ -158,7 +157,6 @@ while ($rowP = $resPaket->fetch_assoc()) {
               <?php endwhile; ?>
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   </div>

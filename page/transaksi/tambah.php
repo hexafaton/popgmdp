@@ -57,8 +57,8 @@ $namaBulanList = [
         Tambah Data Tagihan
       </div>
       <div class="panel-body">
-        <form method="POST" class="row" style="margin-bottom: 15px;">
-          <div class="col-md-3">
+        <form method="POST" class="row filter-form-row" style="margin-bottom: 12px;">
+          <div class="col-md-3 col-sm-4 col-xs-12">
             <div class="form-group">
               <label>Bulan</label>
               <select required class="form-control" name="bulan">
@@ -72,7 +72,7 @@ $namaBulanList = [
             </div>
           </div>
 
-          <div class="col-md-3">
+          <div class="col-md-3 col-sm-4 col-xs-12">
             <div class="form-group">
               <label>Tahun</label>
               <select required class="form-control" name="tahun">
@@ -89,8 +89,8 @@ $namaBulanList = [
             </div>
           </div>
 
-          <div class="col-md-4">
-            <div class="form-group" style="margin-top: 25px;">
+          <div class="col-md-6 col-sm-4 col-xs-12">
+            <div class="form-group filter-actions">
               <button type="submit" name="filter" class="btn btn-primary"><i class="fa fa-plus"></i> Buat Form</button>
               <a href="?page=transaksi" class="btn btn-default">Kembali</a>
             </div>

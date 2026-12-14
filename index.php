@@ -39,6 +39,7 @@ $id_pelanggan = (int)$data_user['id_pelanggan'];
   <link rel="stylesheet" href="dist/css/AdminLTE.min.css">
   <link rel="stylesheet" href="plugins/select2/select2.min.css">
   <link rel="stylesheet" href="dist/css/skins/_all-skins.min.css">
+  <link rel="stylesheet" href="dist/css/custom-responsive.css">
   <link rel="stylesheet" type="text/css" href="sw/dist/sweetalert.css">
   <script type="text/javascript" src="sw/dist/sweetalert.min.js"></script>
 </head>
@@ -151,7 +152,12 @@ $id_pelanggan = (int)$data_user['id_pelanggan'];
     $('.uang').mask('000.000.000.000.000.000', {reverse: true});
 
     if ($('#example1').length) {
-      $('#example1').DataTable();
+      $('#example1').DataTable({
+        autoWidth: false,
+        dom: "<'row dt-top-row'<'col-sm-6 col-xs-12'l><'col-sm-6 col-xs-12'f>>" +
+             "<'row'<'col-sm-12'<'table-responsive'tr>>>" +
+             "<'row dt-bottom-row'<'col-sm-5 col-xs-12'i><'col-sm-7 col-xs-12'p>>"
+      });
     }
     if ($('#example2').length) {
       $('#example2').DataTable({

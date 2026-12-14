@@ -27,8 +27,8 @@ $namaBulanList = [
         Data Tagihan
       </div>
       <div class="panel-body">
-        <form method="POST" class="row" style="margin-bottom: 15px;">
-          <div class="col-md-3">
+        <form method="POST" class="row filter-form-row" style="margin-bottom: 12px;">
+          <div class="col-md-3 col-sm-4 col-xs-12">
             <div class="form-group">
               <label>Bulan</label>
               <select required class="form-control" name="bulan">
@@ -42,7 +42,7 @@ $namaBulanList = [
             </div>
           </div>
 
-          <div class="col-md-3">
+          <div class="col-md-3 col-sm-4 col-xs-12">
             <div class="form-group">
               <label>Tahun</label>
               <select required class="form-control" name="tahun">
@@ -59,8 +59,8 @@ $namaBulanList = [
             </div>
           </div>
 
-          <div class="col-md-4">
-            <div class="form-group" style="margin-top: 25px;">
+          <div class="col-md-6 col-sm-4 col-xs-12">
+            <div class="form-group filter-actions">
               <button type="submit" name="filter" class="btn btn-default"><i class="fa fa-search"></i> Cari</button>
               <a href="?page=transaksi&aksi=tambah" class="btn btn-primary"><i class="fa fa-plus"></i> Tambah Tagihan</a>
             </div>
@@ -73,8 +73,7 @@ $namaBulanList = [
           </p>
         </div>
 
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered table-hover" id="example1">
+        <table class="table table-striped table-bordered table-hover" id="example1">
             <thead>
               <tr>
                 <th>No</th>
@@ -117,7 +116,7 @@ $namaBulanList = [
                 <td style="color: <?php echo $color; ?>"><?php echo e($bulan); ?> / <?php echo e($tahun); ?></td>
                 <td style="color: <?php echo $color; ?>"><?php echo formatRupiah($data['jml_bayar']); ?></td>
                 <td style="color: <?php echo $color; ?>"><?php echo $status_t; ?></td>
-                <td>
+                <td class="col-aksi">
                   <?php if ($status === 0):
                       $pesanWa = 'Kepada Pelanggan Wifi Bapak/Ibu: ' . $data['nama_pelanggan']
                           . ', alamat: ' . $data['alamat']
@@ -161,7 +160,6 @@ $namaBulanList = [
               ?>
             </tbody>
           </table>
-        </div>
 
         <?php if ($jumlah_data > 0): ?>
           <a target="_blank" href="page/transaksi/cetak_semua.php?bulan=<?php echo e($bulan); ?>&tahun=<?php echo e($tahun); ?>" class="btn btn-info" style="margin-top: 10px;">

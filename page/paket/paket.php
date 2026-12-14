@@ -53,8 +53,7 @@ if (isset($_POST['tambah'])) {
           <i class="fa fa-plus"></i> Tambah
         </button>
 
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered table-hover" id="example1">
+        <table class="table table-striped table-bordered table-hover" id="example1">
             <thead>
               <tr>
                 <th>No</th>
@@ -73,7 +72,7 @@ if (isset($_POST['tambah'])) {
                 <td><?php echo $no++; ?></td>
                 <td><?php echo e($data['nama_paket']); ?></td>
                 <td><?php echo formatRupiah($data['harga']); ?></td>
-                <td>
+                <td class="col-aksi">
                   <button
                     type="button"
                     class="btn btn-info btn-sm btn-ubah-paket"
@@ -95,7 +94,6 @@ if (isset($_POST['tambah'])) {
               <?php endwhile; ?>
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   </div>

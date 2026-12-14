@@ -81,8 +81,7 @@ if (isset($_POST['hapus'])) {
           <i class="fa fa-plus"></i> Tambah
         </button>
 
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered table-hover" id="example1">
+        <table class="table table-striped table-bordered table-hover" id="example1">
             <thead>
               <tr>
                 <th>No</th>
@@ -115,7 +114,7 @@ if (isset($_POST['hapus'])) {
                 <td align="right"><?php echo formatRupiah($t_masuk); ?></td>
                 <td align="right"><?php echo formatRupiah($t_keluar); ?></td>
                 <?php if ($status === 1): ?>
-                  <td>
+                  <td class="col-aksi">
                     <button
                       type="button"
                       class="btn btn-info btn-sm btn-ubah-kas"
@@ -129,7 +128,7 @@ if (isset($_POST['hapus'])) {
                       <i class="fa fa-edit"></i> Ubah
                     </button>
                   </td>
-                  <td>
+                  <td class="col-aksi">
                     <form method="POST" onsubmit="return confirm('Apakah Anda yakin menghapus data ini?');">
                       <?php echo csrf_field(); ?>
                       <input type="hidden" name="id_kas" value="<?php echo (int)$data['id_kas']; ?>">
@@ -137,10 +136,10 @@ if (isset($_POST['hapus'])) {
                     </form>
                   </td>
                 <?php else: ?>
-                  <td>
+                  <td class="col-aksi">
                     <button type="button" disabled class="btn btn-info btn-sm"><i class="fa fa-edit"></i> Ubah</button>
                   </td>
-                  <td>
+                  <td class="col-aksi">
                     <button type="button" disabled class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Hapus</button>
                   </td>
                 <?php endif; ?>
@@ -162,7 +161,6 @@ if (isset($_POST['hapus'])) {
               </tr>
             </tfoot>
           </table>
-        </div>
       </div>
     </div>
   </div>

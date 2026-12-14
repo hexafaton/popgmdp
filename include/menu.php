@@ -45,11 +45,8 @@ switch ($currentPage) {
 
 <aside class="main-sidebar">
   <section class="sidebar">
-    <div class="user-panel">
-      <div>
-        <img style="margin-left:30px" src="images/<?php echo e($data1['foto']); ?>" width="140" height="120" alt="Logo">
-      </div>
-      <div class="pull-left info"></div>
+    <div class="sidebar-brand-panel">
+      <img src="<?php echo app_logo_url($data1['foto']); ?>" class="sidebar-brand-logo" alt="Logo GMDP">
     </div>
 
     <ul class="sidebar-menu" data-widget="tree">

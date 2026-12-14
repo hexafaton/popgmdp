@@ -230,3 +230,24 @@ function swal_redirect(string $title, string $text, string $type, string $redire
         }, 200);
     </script>";
 }
+
+/**
+ * Mengembalikan nama file logo aplikasi yang valid (default: Logo GMDP Teknologi Transparan.png).
+ */
+function app_logo(?string $foto = null): string
+{
+    $foto = trim((string)($foto ?? ''));
+    if ($foto === '' || $foto === 'admin.png') {
+        return 'Logo GMDP Teknologi Transparan.png';
+    }
+    return $foto;
+}
+
+/**
+ * Mengembalikan URL gambar logo aplikasi yang sudah di-encode aman untuk atribut src.
+ */
+function app_logo_url(?string $foto = null, string $prefix = 'images/'): string
+{
+    return $prefix . rawurlencode(app_logo($foto));
+}
+

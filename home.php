@@ -26,7 +26,7 @@ $saldo = $penerimaan - $pengeluaran;
 
 <section class="content">
   <div class="row">
-    <div class="col-lg-3 col-xs-6">
+    <div class="col-lg-3 col-sm-6 col-xs-12">
       <div class="small-box bg-aqua">
         <div class="inner">
           <h3><?php echo formatRupiah($kas_hari_ini); ?></h3>
@@ -39,7 +39,7 @@ $saldo = $penerimaan - $pengeluaran;
       </div>
     </div>
 
-    <div class="col-lg-3 col-xs-6">
+    <div class="col-lg-3 col-sm-6 col-xs-12">
       <div class="small-box bg-green">
         <div class="inner">
           <h3><?php echo formatRupiah($penerimaan); ?></h3>
@@ -52,7 +52,7 @@ $saldo = $penerimaan - $pengeluaran;
       </div>
     </div>
 
-    <div class="col-lg-3 col-xs-6">
+    <div class="col-lg-3 col-sm-6 col-xs-12">
       <div class="small-box bg-red">
         <div class="inner">
           <h3><?php echo formatRupiah($pengeluaran); ?></h3>
@@ -65,7 +65,7 @@ $saldo = $penerimaan - $pengeluaran;
       </div>
     </div>
 
-    <div class="col-lg-3 col-xs-6">
+    <div class="col-lg-3 col-sm-6 col-xs-12">
       <div class="small-box bg-yellow">
         <div class="inner">
           <h3><?php echo formatRupiah($saldo); ?></h3>
@@ -89,8 +89,7 @@ $saldo = $penerimaan - $pengeluaran;
         Data Tagihan
       </div>
       <div class="panel-body">
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered table-hover" id="example1">
+        <table class="table table-striped table-bordered table-hover" id="example1">
             <thead>
               <tr>
                 <th>No</th>
@@ -130,7 +129,7 @@ $saldo = $penerimaan - $pengeluaran;
                 <td style="color: <?php echo $color; ?>"><?php echo e($bulan); ?>/<?php echo e($tahun); ?></td>
                 <td style="color: <?php echo $color; ?>"><?php echo formatRupiah($data['jml_bayar']); ?></td>
                 <td style="color: <?php echo $color; ?>"><?php echo $status_t; ?></td>
-                <td>
+                <td class="col-aksi">
                   <?php if ($status === 0): ?>
                     <span class="btn btn-info btn-sm disabled"><i class="fa fa-money"></i> Cetak Bukti Bayar</span>
                   <?php else: ?>
@@ -144,7 +143,6 @@ $saldo = $penerimaan - $pengeluaran;
               ?>
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   </div>

@@ -57,7 +57,7 @@ if (isset($_POST['simpan'])) {
           </div>
           <div class="form-group">
             <label>Logo Saat Ini</label><br>
-            <img src="images/<?php echo e($data['foto']); ?>" width="100" height="100" alt="Logo">
+            <img src="<?php echo app_logo_url($data['foto']); ?>" width="110" height="110" style="object-fit:contain;" alt="Logo">
           </div>
           <div class="form-group">
             <label>Ganti Logo</label>

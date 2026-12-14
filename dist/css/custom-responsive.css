@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Custom Responsive & UI Polish Overrides (Desktop + Mobile)
+   ========================================================================== */
+
+html,
+body,
+.wrapper {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Header & Navbar */
+.main-header .logo .logo-lg {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+}
+
+/* Sidebar Brand Logo */
+.sidebar-brand-panel {
+  padding: 14px 12px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand-logo {
+  display: block;
+  width: 112px;
+  max-width: 82%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .sidebar-collapse .sidebar-brand-panel {
+    padding: 8px 4px;
+  }
+  .sidebar-collapse .sidebar-brand-logo {
+    width: 34px;
+    max-width: 100%;
+  }
+}
+
+/* Login Page */
+.login-page {
+  min-height: 100vh;
+}
+
+.login-box-body {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  padding: 24px 22px;
+}
+
+.login-logo-wrap {
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.login-logo-img {
+  width: 112px;
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  object-fit: contain;
+}
+
+/* Dashboard Stat Boxes */
+.small-box .inner h3 {
+  font-size: 28px;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* Filter Form Row */
+.filter-form-row .filter-actions {
+  margin-top: 25px;
+}
+
+.filter-form-row .filter-actions .btn {
+  margin-bottom: 4px;
+}
+
+/* Action Buttons inside Table */
+.col-aksi {
+  white-space: nowrap;
+}
+
+.col-aksi .btn {
+  margin: 2px 3px 2px 0;
+}
+
+.col-aksi form {
+  display: inline-block;
+  margin: 0;
+}
+
+/* DataTables Alignment */
+.dataTables_wrapper .table-responsive {
+  border: 1px solid #e5e5e5;
+  margin-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dataTables_wrapper table.dataTable {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.dataTables_wrapper th,
+.dataTables_wrapper td {
+  vertical-align: middle !important;
+}
+
+/* Tablet & Below (< 992px) */
+@media (max-width: 991px) {
+  .filter-form-row .filter-actions {
+    margin-top: 2px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  body.login-page {
+    background-attachment: scroll !important;
+    padding: 16px 12px;
+  }
+
+  .login-box {
+    width: 100% !important;
+    max-width: 380px;
+    margin: 24px auto !important;
+  }
+
+  .login-box-body {
+    padding: 20px 18px;
+  }
+
+  .login-btn-wrap {
+    width: 100%;
+  }
+
+  .content-wrapper > .content {
+    padding: 12px 10px;
+  }
+
+  .content-header {
+    padding: 10px 10px 4px;
+  }
+
+  .content-header > h1 {
+    font-size: 20px;
+  }
+
+  .box .panel-body,
+  .box .box-body {
+    padding: 12px 10px;
+  }
+
+  .main-header .navbar-custom-menu .navbar-nav > li > a {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navbar-nav > .user-menu > .dropdown-menu {
+    right: 6px;
+    left: auto;
+    width: 260px;
+    max-width: calc(100vw - 12px);
+  }
+
+  .main-header .navbar .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn {
+    color: #ffffff !important;
+    opacity: 1 !important;
+  }
+
+  .main-header .navbar .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-info {
+    background-color: #00c0ef !important;
+    border-color: #00acd6 !important;
+  }
+
+  .main-header .navbar .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-danger {
+    background-color: #dd4b39 !important;
+    border-color: #d73925 !important;
+  }
+
+  .small-box {
+    margin-bottom: 12px;
+  }
+
+  .small-box .inner {
+    padding: 12px 14px;
+  }
+
+  .small-box .inner h3 {
+    font-size: 24px;
+  }
+
+  .small-box .icon {
+    font-size: 56px;
+    top: 8px;
+    right: 12px;
+  }
+
+  .filter-form-row .filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-form-row .filter-actions .btn {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+  }
+
+  .callout {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .callout p {
+    margin-left: 0 !important;
+    font-size: 15px !important;
+  }
+
+  /* DataTables mobile controls */
+  .dataTables_wrapper .dataTables_length,
+  .dataTables_wrapper .dataTables_filter,
+  .dataTables_wrapper .dataTables_info,
+  .dataTables_wrapper .dataTables_paginate {
+    text-align: left !important;
+    float: none !important;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .dataTables_wrapper .dataTables_length label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+  }
+
+  .dataTables_wrapper .dataTables_filter label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    font-weight: normal;
+  }
+
+  .dataTables_wrapper .dataTables_filter input.form-control {
+    flex: 1 1 auto;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 4px 0 0;
+  }
+
+  .dataTables_wrapper th,
+  .dataTables_wrapper td {
+    white-space: nowrap;
+  }
+
+  /* Cegah iOS auto-zoom saat tap input */
+  input.form-control,
+  select.form-control,
+  textarea.form-control {
+    font-size: 16px;
+  }
+
+  .modal-dialog {
+    margin: 10px auto;
+    width: calc(100% - 20px);
+    max-width: 500px;
+  }
+
+  .main-footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+}

@@ -84,6 +84,7 @@ $data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' =>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
   <link rel="stylesheet" href="dist/css/AdminLTE.min.css">
+  <link rel="stylesheet" href="dist/css/custom-responsive.css">
   <link rel="stylesheet" type="text/css" href="sw/dist/sweetalert.css">
   <script type="text/javascript" src="sw/dist/sweetalert.min.js"></script>
   <style>
@@ -101,14 +102,14 @@ $data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' =>
   <div class="login-logo"></div>
 
   <div class="login-box-body">
-    <h3 style="text-align: center;">
-      <img src="images/<?php echo e($data1['foto']); ?>" width="90" height="80" alt="Logo">
-    </h3>
+    <div class="login-logo-wrap">
+      <img src="<?php echo app_logo_url($data1['foto']); ?>" class="login-logo-img" alt="Logo GMDP">
+    </div>
 
-    <h3 style="color: black; font-size: 17px; text-align: center;">
+    <h3 style="color: black; font-size: 17px; text-align: center; margin-top: 6px;">
       <b><?php echo e($data1['nama_sekolah']); ?></b>
     </h3>
-    <p style="color: black; font-size: 18px;" class="login-box-msg">Halaman Login</p>
+    <p style="color: black; font-size: 16px;" class="login-box-msg">Halaman Login</p>
 
     <form method="post">
       <?php echo csrf_field(); ?>
@@ -121,7 +122,7 @@ $data1 = $sqlProfile->fetch_assoc() ?: ['nama_sekolah' => 'RT RW NET', 'foto' =>
         <span class="glyphicon glyphicon-lock form-control-feedback"></span>
       </div>
       <div class="row">
-        <div class="col-xs-4">
+        <div class="col-xs-12 login-btn-wrap">
           <button type="submit" name="login" class="btn btn-info btn-block btn-flat">Login</button>
         </div>
       </div>
