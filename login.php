@@ -85,7 +85,7 @@ $loginTitle = ($data1['nama_sekolah'] === '' || $data1['nama_sekolah'] === 'RT R
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
   <link rel="stylesheet" href="dist/css/AdminLTE.min.css">
-  <link rel="stylesheet" href="dist/css/custom-responsive.css">
+  <link rel="stylesheet" href="dist/css/custom-responsive.css?v=<?php echo filemtime(__DIR__ . '/dist/css/custom-responsive.css'); ?>">
   <link rel="stylesheet" type="text/css" href="sw/dist/sweetalert.css">
   <script type="text/javascript" src="sw/dist/sweetalert.min.js"></script>
   <style>
