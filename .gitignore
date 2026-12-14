@@ -1,0 +1,11 @@
+# Konfigurasi lokal sensitif (dibuat otomatis di VPS oleh deploy.sh)
+include/config.local.php
+
+# File sistem & log
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+# Upload gambar dinamis dari user di produksi
+images/img_*
